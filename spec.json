@@ -1,0 +1,58 @@
+{
+ "pid": 2543,
+ "code": "S1-PROTO-027",
+ "price": 9600,
+ "reference": 12000,
+ "acs": [
+  {
+   "n": 1,
+   "text": "样例 16 场活动覆盖 5 种类型与 5 种状态角标，并附对照表",
+   "prefixes": [
+    "[PASS] [AC1] 样例活动恰为 16 场",
+    "[PASS] [AC1] 5 种类型逐个",
+    "[PASS] [AC1] 5 种状态角标逐个",
+    "[PASS] [AC1] 对照表 16 行",
+    "[PASS] [AC1] 5 种状态角标逐个与 CSS class"
+   ],
+   "cmd": "cd s1-proto-027-event-list && python tools/verify.py 2>&1 | grep \"\\[AC1\\]\""
+  },
+  {
+   "n": 2,
+   "text": "访客视角下会员专享与闭门会卡片显示锁形角标，点击跳转认证页（附录屏）",
+   "prefixes": [
+    "[PASS] [AC2] 访客帧里应锁的卡片",
+    "[PASS] [AC2] 访客帧里不该锁的卡片",
+    "[PASS] [AC2-浏览器] 点锁形角标"
+   ],
+   "cmd": "cd s1-proto-027-event-list && python tools/verify.py --require-browser 2>&1 | grep \"\\[AC2\\]\""
+  },
+  {
+   "n": 3,
+   "text": "已结束活动只出现在「往期回顾」标签页（截图对比）",
+   "prefixes": [
+    "[PASS] [AC3] 主列表（main）里已结束",
+    "[PASS] [AC3] 往期回顾（past）里每张",
+    "[PASS] [AC3] 两帧的活动集合两两不相交"
+   ],
+   "cmd": "cd s1-proto-027-event-list && python tools/verify.py 2>&1 | grep \"\\[AC3\\]\""
+  },
+  {
+   "n": 4,
+   "text": "所选日期无活动、筛选无结果、网络异常 3 种状态各有一帧画板",
+   "prefixes": [
+    "[PASS] [AC4] empty_date",
+    "[PASS] [AC4] no_result",
+    "[PASS] [AC4] network_error",
+    "[PASS] [AC4] 3 帧两两互不相同"
+   ],
+   "cmd": "cd s1-proto-027-event-list && python tools/verify.py 2>&1 | grep \"\\[AC4\\]\""
+  }
+ ],
+ "deliverables": [
+  "docs/index.html",
+  "docs/frames/f_*.html（9 帧）",
+  "docs/coverage.csv（16 场对照表）",
+  "docs/INTERACTION.md",
+  "docs/shots/*.png（7 张）"
+ ]
+}

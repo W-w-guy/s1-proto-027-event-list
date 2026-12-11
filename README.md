@@ -1,0 +1,32 @@
+# 活动瀑布流原型（S1-PROTO-027）
+
+pages/event/list 会员小程序活动列表可点击原型：9 帧独立 HTML（断网双击可打开，430 宽），双列瀑布流 / 14 天日期条 / 5 类型筛选 / 5 种状态角标 / 访客锁形角标跳认证页 / 已结束只在往期回顾 / 3 种状态画板。
+
+## 快速开始
+
+```bash
+python tools/gen.py        # 生成 docs/index.html、docs/frames/f_*.html 与 docs/coverage.csv
+python tools/shots.py      # 7 张截图（可选，需 Playwright）
+python tools/verify.py     # 36 条断言
+python tools/mutate.py     # 12 处口径变异，必须全部变红
+python tools/inject.py     # 14 处交付物注入，必须全部变红
+python tools/selfcheck.py  # 一条命令跑完全套（买家视角）
+```
+
+打开方式：直接双击 `docs/index.html`（断网可用，零外链），或用 `docs/index.html?frame=past` 直达某一帧，或用页面顶部的「画板索引」下拉。
+
+依赖：Python 3.11+，零第三方依赖（生成与断言仅用标准库）。截图可选，需 Playwright + Chromium，缺失时截图任务报 UNAVAILABLE 并单列，不冒充通过。
+
+## 9 帧一览
+
+| 帧 | 内容 |
+|---|---|
+| `main` | 主列表：双列瀑布流、14 天日期条、5 类型筛选、我报名的入口 |
+| `locked_visitor` | 访客视角：会员专享与闭门会卡片带 🔒 需认证 角标 |
+| `auth` | 认证页（点锁形角标的落点） |
+| `past` | 往期回顾：只显示已结束/回顾，带回顾图集入口 |
+| `empty_date` | 所选日期无活动空态 |
+| `no_result` | 筛选无结果空态 |
+| `network_error` | 网络异常（E-NET-000 + 重试） |
+| `loading_more` | 上拉加载更多中（骨架屏） |
+| `end` | 到底提示 |

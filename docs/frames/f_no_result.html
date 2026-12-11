@@ -1,0 +1,157 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>活动列表原型 · no_result</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#1f2937;
+font:13px/1.55 -apple-system,"Segoe UI","Noto Sans CJK SC",sans-serif}
+.wrap{max-width:430px;margin:0 auto;background:#fff;min-height:900px;padding-bottom:28px}
+.top{position:sticky;top:0;background:#fff;border-bottom:1px solid #e5e7eb;padding:10px 12px;z-index:5}
+h1{font-size:16px;margin:0 0 2px}.sub{color:#6b7280;font-size:11px}
+.dates{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px}
+.dates a{flex:0 0 auto;border:1px solid #d1d5db;border-radius:16px;padding:4px 11px;
+font-size:12px;color:#374151;text-decoration:none;white-space:nowrap}
+.dates a.on{background:#2563eb;border-color:#2563eb;color:#fff}
+.dates a.all{border-style:dashed}
+.types{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px}
+.types a{flex:0 0 auto;background:#f3f4f6;border-radius:6px;padding:3px 9px;font-size:12px;
+color:#4b5563;text-decoration:none;white-space:nowrap}
+.types a.on{background:#dbeafe;color:#1d4ed8;font-weight:600}
+.mine{display:flex;justify-content:space-between;align-items:center;background:#eff6ff;
+border:1px solid #bfdbfe;border-radius:8px;padding:7px 10px;margin:8px 12px}
+.mine a{color:#1d4ed8;font-size:12px;text-decoration:none;font-weight:600}
+.feed{column-count:2;column-gap:9px;padding:9px 12px}
+.card{break-inside:avoid;margin:0 0 9px;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;
+background:#fff;display:block;text-decoration:none;color:inherit}
+.cv{background:#e5e7eb;position:relative}
+.cv .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+color:#9ca3af;font-size:11px}
+.bd{padding:7px 8px}
+.ti{font-size:12.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
+-webkit-box-orient:vertical;overflow:hidden;height:35px}
+.mt{color:#6b7280;font-size:11px;margin-top:3px}
+.st{display:inline-block;border-radius:999px;padding:1px 7px;font-size:10.5px;margin-top:4px}
+.st.s1{background:#dcfce7;color:#15803d}.st.s2{background:#fef3c7;color:#b45309}
+.st.s3{background:#ffedd5;color:#c2410c}.st.s4{background:#e5e7eb;color:#4b5563}
+.st.s5{background:#ede9fe;color:#6d28d9}
+.lock{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.72);color:#fff;
+border-radius:999px;padding:2px 7px;font-size:10.5px}
+.review{position:absolute;left:6px;bottom:6px;background:rgba(109,40,217,.85);color:#fff;
+border-radius:4px;padding:1px 6px;font-size:10.5px}
+.state{padding:44px 22px;text-align:center}
+.scode{color:#dc2626;font-weight:600;font-size:12px}
+.et{font-size:14px;font-weight:600;margin:6px 0 4px}
+.btn{display:inline-block;background:#2563eb;color:#fff;border:0;border-radius:8px;
+padding:7px 15px;font-size:12px;text-decoration:none;margin-top:10px}
+.hint{color:#6b7280;font-size:11.5px;margin-top:8px}
+.sk{border:1px solid #e5e7eb;border-radius:10px;padding:8px;margin:0 0 9px;break-inside:avoid}
+.sk i{display:block;background:#eef1f4;border-radius:4px;margin-bottom:5px}
+.prog{text-align:center;color:#6b7280;font-size:11.5px;padding:10px}
+.tag{display:inline-block;background:#eef2ff;color:#4338ca;border-radius:4px;padding:1px 6px;
+font-size:10.5px;margin-left:4px}
+</style></head>
+<body data-cur-frame="no_result">
+<div class="wrap">
+<div style="padding:8px 12px 0"><span class="sub">画板索引 </span>
+<select id="frameJump">
+<option value="main">main</option>
+<option value="locked_visitor">locked_visitor</option>
+<option value="past">past</option>
+<option value="empty_date">empty_date</option>
+<option value="no_result" selected>no_result</option>
+<option value="network_error">network_error</option>
+<option value="loading_more">loading_more</option>
+<option value="end">end</option>
+<option value="auth">auth</option>
+</select></div>
+<div class="top">
+<h1>活动列表</h1><div class="sub">pages/event/list ｜ 双列瀑布流 ｜ 示例数据（全部虚构）</div>
+<div class="dates" id="dateBar">
+<a href="#" class="all on" data-date="all">全部日期</a>
+<a href="#" data-date="0">3-02</a>
+<a href="#" data-date="1">3-03</a>
+<a href="#" data-date="2">3-04</a>
+<a href="#" data-date="3">3-05</a>
+<a href="#" data-date="4">3-06</a>
+<a href="#" data-date="5">3-07</a>
+<a href="#" data-date="6">3-08</a>
+<a href="#" data-date="7">3-09</a>
+<a href="#" data-date="8">3-10</a>
+<a href="#" data-date="9">3-11</a>
+<a href="#" data-date="10">3-12</a>
+<a href="#" data-date="11">3-13</a>
+<a href="#" data-date="12">3-14</a>
+<a href="#" data-date="13">3-15</a>
+</div>
+<div class="types" id="typeBar">
+<a href="#" data-type="全部类型">全部类型</a>
+<a href="#" data-type="公开活动">公开活动</a>
+<a href="#" data-type="会员专享">会员专享</a>
+<a href="#" data-type="闭门会" on>闭门会</a>
+<a href="#" data-type="创始人播客录制">创始人播客录制</a>
+<a href="#" data-type="线上直播">线上直播</a>
+</div>
+</div>
+<div class="mine" id="myEntry" data-entry="my"><span>我报名的</span><a href="f_my.html">查看 3 场 →</a></div>
+<div class="types" style="padding:8px 12px 0" id="tabs"><a href="f_main.html" data-tab="upcoming" class="on">即将开始</a><a href="f_past.html" data-tab="past" class="">往期回顾</a></div>
+<div class="state" id="stateNoResult" data-state="no_result"><div class="et">没有符合条件的活动</div><div class="hint">当前筛选：闭门会（该类型暂无即将开始的活动）。</div><a class="btn" href="f_main.html" data-action="清空筛选">清空筛选</a></div>
+</div>
+<script>
+function fb(){ return /\/frames\//.test(location.pathname) ? '' : 'frames/'; }
+function goFrame(f){
+  if(!f || !/^[a-z0-9_]+$/.test(f)) return;
+  location.href = fb() + 'f_' + f + '.html';
+}
+(function(){
+  var m = /[?&]frame=([a-z0-9_]+)/i.exec(location.search || '');
+  if(m){ location.replace(fb() + 'f_' + m[1].toLowerCase() + '.html'); }
+})();
+var fj = document.getElementById('frameJump');
+if(fj){ fj.addEventListener('change', function(){ goFrame(fj.value); }); }
+
+// 日期条与类型筛选：真改动 data 锚点（预检读得到，js 也能验证确实变了）
+document.querySelectorAll('#dateBar a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelectorAll('#dateBar a').forEach(function(x){ x.classList.remove('on'); });
+    a.classList.add('on');
+    document.body.setAttribute('data-date', a.getAttribute('data-date'));
+  });
+});
+document.querySelectorAll('#typeBar a').forEach(function(a){
+  a.addEventListener('click', function(e){
+    e.preventDefault();
+    document.querySelectorAll('#typeBar a').forEach(function(x){ x.classList.remove('on'); });
+    a.classList.add('on');
+    var t = a.getAttribute('data-type');
+    document.body.setAttribute('data-type', t);
+    var vis = 0;
+    document.querySelectorAll('#feed .card').forEach(function(c){
+      var ok = (t === '全部类型') || (c.getAttribute('data-type') === t);
+      c.style.display = ok ? '' : 'none';
+      if(ok) vis++;
+    });
+    document.body.setAttribute('data-visible', String(vis));
+  });
+});
+// 长按卡片 → 分享给同事
+document.querySelectorAll('#feed .card').forEach(function(c){
+  var t = null;
+  c.addEventListener('pointerdown', function(){
+    t = setTimeout(function(){
+      document.body.setAttribute('data-share', c.getAttribute('data-eid'));
+      var m = document.getElementById('shareMenu');
+      if(!m){
+        m = document.createElement('div');
+        m.id = 'shareMenu'; m.className = 'state';
+        m.setAttribute('data-share-menu','1');
+        m.textContent = '分享给同事';
+        document.querySelector('.wrap').appendChild(m);
+      }
+    }, 600);
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){
+    c.addEventListener(ev, function(){ if(t){ clearTimeout(t); t = null; } });
+  });
+});
+</script>
+</body></html>
