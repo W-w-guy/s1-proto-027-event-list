@@ -24,7 +24,7 @@ border:1px solid #bfdbfe;border-radius:8px;padding:7px 10px;margin:8px 12px}
 background:#fff;display:block;text-decoration:none;color:inherit}
 .cv{background:#e5e7eb;position:relative}
 .cv .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-color:#9ca3af;font-size:11px}
+color:#9ca3af;font-size:11px;pointer-events:none}
 .bd{padding:7px 8px}
 .ti{font-size:12.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
 -webkit-box-orient:vertical;overflow:hidden;height:35px}
@@ -33,8 +33,8 @@ color:#9ca3af;font-size:11px}
 .st.s1{background:#dcfce7;color:#15803d}.st.s2{background:#fef3c7;color:#b45309}
 .st.s3{background:#ffedd5;color:#c2410c}.st.s4{background:#e5e7eb;color:#4b5563}
 .st.s5{background:#ede9fe;color:#6d28d9}
-.lock{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.72);color:#fff;
-border-radius:999px;padding:2px 7px;font-size:10.5px}
+.lock{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.72);
+color:#fff;border-radius:999px;padding:2px 7px;font-size:10.5px;text-decoration:none}
 .review{position:absolute;left:6px;bottom:6px;background:rgba(109,40,217,.85);color:#fff;
 border-radius:4px;padding:1px 6px;font-size:10.5px}
 .state{padding:44px 22px;text-align:center}
@@ -96,13 +96,13 @@ font-size:10.5px;margin-left:4px}
 <div class="types" style="padding:8px 12px 0" id="tabs"><a href="f_main.html" data-tab="upcoming" class="on">即将开始</a><a href="f_past.html" data-tab="past" class="">往期回顾</a></div>
 <div class="feed" id="feed">
 <a class="card" href="f_detail.html?eid=EVT-DEMO-001" data-eid="EVT-DEMO-001" data-type="公开活动" data-status="报名中"><div class="cv" style="height:220px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例产业对接会：智能制造专场</div><div class="mt">14:00-17:00 3F 多功能厅 ｜ 公开活动</div><div><span class="st s1">报名中</span><span class="tag">余 42</span></div></div></a>
-<a class="card" href="f_detail.html?eid=EVT-DEMO-002" data-eid="EVT-DEMO-002" data-type="会员专享" data-status="即将满员"><div class="cv" style="height:180px"><a class="lock" href="f_auth.html" data-lock="EVT-DEMO-002">🔒 需认证</a><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例会员闭门沙龙：供应链协同</div><div class="mt">19:00-21:00 2F 贵宾室 ｜ 会员专享</div><div><span class="st s2">即将满员</span><span class="tag">余 3</span></div></div></a>
+<a class="card" href="f_auth.html" data-eid="EVT-DEMO-002" data-type="会员专享" data-status="即将满员"><div class="cv" style="height:180px"><span class="lock" data-lock="EVT-DEMO-002">🔒 需认证</span><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例会员闭门沙龙：供应链协同</div><div class="mt">19:00-21:00 2F 贵宾室 ｜ 会员专享</div><div><span class="st s2">即将满员</span><span class="tag">余 3</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-003" data-eid="EVT-DEMO-003" data-type="创始人播客录制" data-status="已满可候补"><div class="cv" style="height:260px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例创始人播客录制：第 12 期</div><div class="mt">10:00-12:00 1F 演播厅 ｜ 创始人播客录制</div><div><span class="st s3">已满可候补</span><span class="tag">候补 9 人</span></div></div></a>
-<a class="card" href="f_detail.html?eid=EVT-DEMO-004" data-eid="EVT-DEMO-004" data-type="闭门会" data-status="报名中"><div class="cv" style="height:200px"><a class="lock" href="f_auth.html" data-lock="EVT-DEMO-004">🔒 需认证</a><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例闭门会：年度采购策略研讨</div><div class="mt">09:30-12:00 5F 会议室 A ｜ 闭门会</div><div><span class="st s1">报名中</span><span class="tag">余 12</span></div></div></a>
+<a class="card" href="f_auth.html" data-eid="EVT-DEMO-004" data-type="闭门会" data-status="报名中"><div class="cv" style="height:200px"><span class="lock" data-lock="EVT-DEMO-004">🔒 需认证</span><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例闭门会：年度采购策略研讨</div><div class="mt">09:30-12:00 5F 会议室 A ｜ 闭门会</div><div><span class="st s1">报名中</span><span class="tag">余 12</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-005" data-eid="EVT-DEMO-005" data-type="线上直播" data-status="报名中"><div class="cv" style="height:160px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例线上直播：数字化获客实战</div><div class="mt">20:00-21:30 线上 ｜ 线上直播</div><div><span class="st s1">报名中</span><span class="tag">余 999</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-006" data-eid="EVT-DEMO-006" data-type="公开活动" data-status="即将满员"><div class="cv" style="height:240px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例产业对接会：现代物流专场</div><div class="mt">14:00-17:00 3F 多功能厅 ｜ 公开活动</div><div><span class="st s2">即将满员</span><span class="tag">余 5</span></div></div></a>
-<a class="card" href="f_detail.html?eid=EVT-DEMO-007" data-eid="EVT-DEMO-007" data-type="会员专享" data-status="报名中"><div class="cv" style="height:190px"><a class="lock" href="f_auth.html" data-lock="EVT-DEMO-007">🔒 需认证</a><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例会员专享：财税合规答疑</div><div class="mt">15:00-16:30 2F 培训室 ｜ 会员专享</div><div><span class="st s1">报名中</span><span class="tag">余 28</span></div></div></a>
-<a class="card" href="f_detail.html?eid=EVT-DEMO-008" data-eid="EVT-DEMO-008" data-type="闭门会" data-status="已满可候补"><div class="cv" style="height:210px"><a class="lock" href="f_auth.html" data-lock="EVT-DEMO-008">🔒 需认证</a><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例闭门会：跨境业务风控</div><div class="mt">09:00-11:30 5F 会议室 B ｜ 闭门会</div><div><span class="st s3">已满可候补</span><span class="tag">候补 15 人</span></div></div></a>
+<a class="card" href="f_auth.html" data-eid="EVT-DEMO-007" data-type="会员专享" data-status="报名中"><div class="cv" style="height:190px"><span class="lock" data-lock="EVT-DEMO-007">🔒 需认证</span><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例会员专享：财税合规答疑</div><div class="mt">15:00-16:30 2F 培训室 ｜ 会员专享</div><div><span class="st s1">报名中</span><span class="tag">余 28</span></div></div></a>
+<a class="card" href="f_auth.html" data-eid="EVT-DEMO-008" data-type="闭门会" data-status="已满可候补"><div class="cv" style="height:210px"><span class="lock" data-lock="EVT-DEMO-008">🔒 需认证</span><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例闭门会：跨境业务风控</div><div class="mt">09:00-11:30 5F 会议室 B ｜ 闭门会</div><div><span class="st s3">已满可候补</span><span class="tag">候补 15 人</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-014" data-eid="EVT-DEMO-014" data-type="公开活动" data-status="报名中"><div class="cv" style="height:215px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例公开活动：秋季路演日</div><div class="mt">13:30-18:00 1F 中庭 ｜ 公开活动</div><div><span class="st s1">报名中</span><span class="tag">余 66</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-015" data-eid="EVT-DEMO-015" data-type="创始人播客录制" data-status="报名中"><div class="cv" style="height:235px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例创始人播客录制：第 14 期</div><div class="mt">10:00-12:00 1F 演播厅 ｜ 创始人播客录制</div><div><span class="st s1">报名中</span><span class="tag">余 18</span></div></div></a>
 <a class="card" href="f_detail.html?eid=EVT-DEMO-016" data-eid="EVT-DEMO-016" data-type="线上直播" data-status="即将满员"><div class="cv" style="height:175px"><div class="lbl">封面示意</div></div><div class="bd"><div class="ti">示例线上直播：年终复盘工作坊</div><div class="mt">20:00-21:30 线上 ｜ 线上直播</div><div><span class="st s2">即将满员</span><span class="tag">余 4</span></div></div></a>

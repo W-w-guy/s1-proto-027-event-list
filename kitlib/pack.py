@@ -16,14 +16,15 @@ SKIP_FILES = {"SHA256SUMS.txt"}
 # 不进 SHA256SUMS **但仍在 zip 里**的文件：xlsx 是 zip、条目带本地时间与
 # create_system，openpyxl 每次写出的字节都不同（实测重跑 gen 后恰好 1 条不一致）。
 # 对它做字节校验只会得到恒假的「失败」，正确做法是改比单元格值（另出 CSV 转储）。
-SUMS_SKIP_EXT = {".xlsx", ".pdf", ".png", ".jpg", ".jpeg"}
+SUMS_SKIP_EXT = {".xlsx", ".pdf", ".png", ".jpg", ".jpeg", ".gif", ".mp4", ".webm"}
 # .pdf / .png 为什么也排除：reportlab 会写 CreationDate 并内嵌字体子集，matplotlib 的
 # agg 渲染结果依赖字体与库版本——同一份代码在两平台生成的字节必然不同（#2716 实测 pdf、
 # #2690 实测 png 重跑 gen 后各 1 条 FAILED）。它们仍完整打进 zip；
 # 跨平台可比的对象改由 docs/render_digest.txt 给出（drawio 纯文本 sha256 + 节点/边数）。
-# 进 zip 但不进 SHA256SUMS 的路径前缀：截图是浏览器渲染产物，换浏览器/换平台
+# 进 zip 但不进 SHA256SUMS 的路径前缀：截图与录屏是浏览器渲染产物，换浏览器/换平台
 # 重新生成后字节就会变，列进校验和会让买家跑一遍 gen 就 mismatch（#2757 实测）。
-SUMS_SKIP_PREFIX = ("docs/shots/", "docs/_frames/")
+# #2543 返工：docs/recordings/ 的 mp4/gif 是 AC2 的录屏证据，仍完整打进 zip，只是不进校验和。
+SUMS_SKIP_PREFIX = ("docs/shots/", "docs/_frames/", "docs/recordings/")
 FIXED_DT = (2026, 1, 1, 0, 0, 0)
 
 

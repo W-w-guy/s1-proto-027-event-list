@@ -34,7 +34,7 @@ border:1px solid #bfdbfe;border-radius:8px;padding:7px 10px;margin:8px 12px}
 background:#fff;display:block;text-decoration:none;color:inherit}
 .cv{background:#e5e7eb;position:relative}
 .cv .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-color:#9ca3af;font-size:11px}
+color:#9ca3af;font-size:11px;pointer-events:none}
 .bd{padding:7px 8px}
 .ti{font-size:12.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
 -webkit-box-orient:vertical;overflow:hidden;height:35px}
@@ -43,8 +43,8 @@ color:#9ca3af;font-size:11px}
 .st.s1{background:#dcfce7;color:#15803d}.st.s2{background:#fef3c7;color:#b45309}
 .st.s3{background:#ffedd5;color:#c2410c}.st.s4{background:#e5e7eb;color:#4b5563}
 .st.s5{background:#ede9fe;color:#6d28d9}
-.lock{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.72);color:#fff;
-border-radius:999px;padding:2px 7px;font-size:10.5px}
+.lock{position:absolute;top:6px;right:6px;background:rgba(17,24,39,.72);
+color:#fff;border-radius:999px;padding:2px 7px;font-size:10.5px;text-decoration:none}
 .review{position:absolute;left:6px;bottom:6px;background:rgba(109,40,217,.85);color:#fff;
 border-radius:4px;padding:1px 6px;font-size:10.5px}
 .state{padding:44px 22px;text-align:center}
@@ -87,19 +87,22 @@ def _card(ev, is_visitor, with_lock=True):
         extra = '<span class="tag">候补 %d 人</span>' % wait
     elif st in ("报名中", "即将满员"):
         extra = '<span class="tag">余 %d</span>' % seats
-    lock = ""
-    if with_lock and E.lock_required(ev, is_visitor):
-        lock = '<a class="lock" href="%s" data-lock="%s">🔒 需认证</a>' % (E.AUTH_PAGE, eid)
+    # 访客视角下会员专享 / 闭门会：整张卡片就是一个指向认证页的链接，锁形角标是
+    # 卡片内的 <span data-lock>（不再嵌套 <a>——嵌套锚点会被 HTML 解析器拆开，卡片
+    # 内容会掉到链接外面，角标也会被封面示意层挡住，真实鼠标点不到）。
+    locked = bool(with_lock and E.lock_required(ev, is_visitor))
+    lock = ('<span class="lock" data-lock="%s">🔒 需认证</span>' % eid) if locked else ""
     rev = ""
     if st == "回顾":
         rev = '<span class="review" data-review="%s">回顾图集</span>' % eid
-    return ('<a class="card" href="f_detail.html?eid=%s" data-eid="%s" data-type="%s" data-status="%s">'
+    href = E.AUTH_PAGE if locked else ("f_detail.html?eid=%s" % eid)
+    return ('<a class="card" href="%s" data-eid="%s" data-type="%s" data-status="%s">'
             '<div class="cv" style="height:%dpx">%s%s%s'
             '<div class="lbl">封面示意</div></div>'
             '<div class="bd"><div class="ti">%s</div>'
             '<div class="mt">%s %s ｜ %s</div>'
             '<div><span class="st %s">%s</span>%s</div></div></a>'
-            % (eid, eid, typ, st, h, lock, rev, "", title, tm, place, typ, cls, st, extra))
+            % (href, eid, typ, st, h, lock, rev, "", title, tm, place, typ, cls, st, extra))
 
 
 def _top(active_type="全部类型", active_date=None, is_visitor=False):

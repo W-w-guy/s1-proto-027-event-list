@@ -46,8 +46,37 @@ def _coverage_rows():
     return [l for l in open(p, encoding="utf-8").read().strip().splitlines()[1:] if l.strip()]
 
 
+def _mp4_info(path):
+    """纯标准库读 mp4 的 mvhd（时长）与 tkhd（宽高）。没有依赖，Ubuntu 也能跑。"""
+    try:
+        b = open(path, "rb").read()
+    except Exception:
+        return 0.0, 0, 0
+    dur, w, h = 0.0, 0, 0
+    i = b.find(b"mvhd")
+    if i > 0:
+        ver = b[i + 4]
+        if ver == 1:
+            ts = int.from_bytes(b[i + 24:i + 28], "big")
+            du = int.from_bytes(b[i + 28:i + 36], "big")
+        else:
+            ts = int.from_bytes(b[i + 16:i + 20], "big")
+            du = int.from_bytes(b[i + 20:i + 24], "big")
+        dur = round(du / float(ts), 2) if ts else 0.0
+    j = b.find(b"tkhd")
+    if j > 0:
+        w = int.from_bytes(b[j + 80:j + 84], "big") >> 16
+        h = int.from_bytes(b[j + 84:j + 88], "big") >> 16
+    return dur, w, h
+
+
 def _browser_lock():
-    """真浏览器：访客帧里点锁形角标 → 必须真跳到认证页。"""
+    """真浏览器：访客帧里用**真实鼠标坐标点击**锁形角标中心 → 必须真跳到认证页。
+
+    ★ 不再用 el.click()：JS 点击绕过命中测试，角标被别的层盖住（#2543 v1 的封面
+    示意层 .lbl 就是这样）它也照样「通过」。改成先取 elementFromPoint 的命中元素、
+    再按坐标点下去，被盖住就点不动 → 立刻变红。
+    """
     if os.environ.get("AGENT_SKIP_SHOTS") == "1":
         return None
     try:
@@ -68,7 +97,16 @@ def _browser_lock():
             r["lock_count"] = pg.eval_on_selector_all("[data-lock]", "els => els.length")
             r["lock_types"] = pg.eval_on_selector_all(
                 "[data-lock]", "els => els.map(e => e.getAttribute('data-lock'))")
-            pg.eval_on_selector_all("[data-lock]", "els => els[0].click()")
+            r["hit"] = pg.eval_on_selector("[data-lock]", """e => {
+                const b = e.getBoundingClientRect();
+                const x = b.left + b.width / 2, y = b.top + b.height / 2;
+                const t = document.elementFromPoint(x, y);
+                const a = t && t.closest('a');
+                return {x: x, y: y, tag: t ? t.tagName : null,
+                        cls: t ? String(t.className) : null,
+                        href: a ? a.getAttribute('href') : null};
+            }""")
+            pg.mouse.click(r["hit"]["x"], r["hit"]["y"])
             pg.wait_for_load_state()
             pg.wait_for_timeout(200)
             r["after"] = pg.url.split("/")[-1]
@@ -224,6 +262,68 @@ def main():
                 br["after"].endswith("f_auth.html") and br["auth_marker"],
                 "点击前 %s → 点击后 %s ｜ 认证页锚点=%s（锁角标 %d 个）"
                 % (br["before"], br["after"], br["auth_marker"], br["lock_count"]))
+        hit = br.get("hit") or {}
+        K.check("[AC2-浏览器] 真实鼠标点击前，角标中心的命中元素就是锁形角标本身（未被封面示意层盖住）",
+                hit.get("tag") == "SPAN" and "lock" in (hit.get("cls") or "")
+                and (hit.get("href") or "").endswith("f_auth.html"),
+                "elementFromPoint=(%.0f,%.0f) 命中 %s.%s ｜ 所在链接=%s"
+                % (hit.get("x", 0), hit.get("y", 0), hit.get("tag"), hit.get("cls"),
+                   hit.get("href")))
+
+    # ---- AC2 结构：锁在卡片锚点内（单一 <a>，不嵌套），整卡链到认证页 ----
+    card_href = re.findall(r'<a class="card" href="([^"]+)" data-eid="([^"]+)"', vis)
+    mis = [(eid, h) for h, eid in card_href
+           if (eid in should_lock) != (h == "f_auth.html")]
+    K.check("[AC2] 需锁的卡片整卡链到认证页、无需锁的卡片链到详情页（逐卡比对 11 张 href）且无嵌套 <a>",
+            len(card_href) == 11 and not mis and '<a class="lock"' not in vis
+            and "pointer-events:none" in vis,
+            "逐卡 href %d 张 ｜ 错位 %s ｜ 嵌套 <a class=\"lock\"> %d 个 ｜ 封面示意层 pointer-events:none=%s"
+            % (len(card_href), mis or "无", vis.count('<a class="lock"'),
+               "pointer-events:none" in vis))
+
+    # ---- AC2 附录屏：真实录屏（mp4 + gif）与逐步记录 ----
+    rec_dir = os.path.join(ROOT, "docs", "recordings")
+    mp4 = os.path.join(rec_dir, "ac2_lock_to_auth.mp4")
+    gif = os.path.join(rec_dir, "ac2_lock_to_auth.gif")
+    jsn = os.path.join(rec_dir, "ac2_steps.json")
+    mb = open(mp4, "rb").read() if os.path.exists(mp4) else b""
+    gb = open(gif, "rb").read() if os.path.exists(gif) else b""
+    K.check("[AC2] 录屏文件在包内（mp4 与 gif 逐个点名、是真文件不是空壳）",
+            bool(mb) and bool(gb) and os.path.exists(jsn)
+            and mb[4:8] == b"ftyp" and gb[:4] == b"GIF8"
+            and len(mb) >= 60000 and len(gb) >= 300000,
+            "mp4=%d 字节 ftyp=%s ｜ gif=%d 字节 GIF8=%s ｜ 步骤记录 step 文件=%d 字节"
+            % (len(mb), mb[4:8] == b"ftyp", len(gb), gb[:4] == b"GIF8",
+               os.path.getsize(jsn) if os.path.exists(jsn) else 0))
+    dur, vw, vh = _mp4_info(mp4) if mb else (0.0, 0, 0)
+    nfrm = gb.count(b"\x21\xf9\x04")
+    K.check("[AC2] 录屏时长 ≥5 秒、GIF 帧数 ≥20、画面为 430 宽竖屏（不是一张静态图充数）",
+            dur >= 5.0 and nfrm >= 20 and vw == 430,
+            "mp4 时长 %.2f 秒 ｜ gif 帧数 %d ｜ mp4 分辨率 %dx%d" % (dur, nfrm, vw, vh))
+    try:
+        st = json.load(open(jsn, encoding="utf-8")) if os.path.exists(jsn) else {}
+    except Exception:
+        st = {}
+    steps = st.get("steps") or []
+    s_click = [s for s in steps if str(s.get("action", "")).startswith("点击锁形角标")]
+    s_scroll = [s for s in steps if str(s.get("action", "")).startswith("滚动")]
+    ok_steps = (st.get("url_before") == "f_locked_visitor.html"
+                and st.get("url_after") == "f_auth.html"
+                and st.get("auth_marker") is True and len(steps) == 4
+                and bool(s_click) and s_click[0].get("hit_element") == "SPAN.lock"
+                and s_click[0].get("hit_link") == "f_auth.html"
+                and bool(s_scroll)
+                and sorted(s_scroll[0].get("locked_ids") or []) == sorted(should_lock)
+                and s_scroll[0].get("cards_without_lock", 0) >= 1)
+    K.check("[AC2] 录屏逐步记录与流程一致（访客列表 → 锁形角标 → 真实点击 → 认证页）",
+            ok_steps,
+            "url %s → %s ｜ auth_marker=%s ｜ 步骤 %d 步 ｜ 点击目标 %s 命中 %s（链到 %s）｜ 锁角标 %s ｜ 无锁卡片 %s 张"
+            % (st.get("url_before"), st.get("url_after"), st.get("auth_marker"), len(steps),
+               s_click[0].get("target") if s_click else None,
+               s_click[0].get("hit_element") if s_click else None,
+               s_click[0].get("hit_link") if s_click else None,
+               sorted((s_scroll[0].get("locked_ids") or []) if s_scroll else []),
+               (s_scroll[0].get("cards_without_lock") if s_scroll else None)))
 
     print("")
     print("-" * 78)
@@ -295,6 +395,15 @@ def main():
             if not os.path.exists(os.path.join(sdir, f)) or os.path.getsize(os.path.join(sdir, f)) < 6000]
     K.check("[交付物] 每张截图都是真图而非空壳（逐个 ≥6000 字节）", not thin,
             "低于阈值 %s" % (thin or "无"))
+    rec = os.path.join(ROOT, "tools", "record.py")
+    K.check("[交付物] 录屏脚本 tools/record.py 在包内且 ≥3000 字节（录屏可复现，不只给成品视频）",
+            os.path.exists(rec) and os.path.getsize(rec) >= 3000,
+            "tools/record.py 字节=%d ｜ 录屏 mp4=%d 字节 gif=%d 字节"
+            % (os.path.getsize(rec) if os.path.exists(rec) else 0,
+               os.path.getsize(os.path.join(ROOT, "docs", "recordings", "ac2_lock_to_auth.mp4"))
+               if os.path.exists(os.path.join(ROOT, "docs", "recordings", "ac2_lock_to_auth.mp4")) else 0,
+               os.path.getsize(os.path.join(ROOT, "docs", "recordings", "ac2_lock_to_auth.gif"))
+               if os.path.exists(os.path.join(ROOT, "docs", "recordings", "ac2_lock_to_auth.gif")) else 0))
     K.check("[交付物] 交互说明 docs/INTERACTION.md 存在且列出全部交互点",
             os.path.getsize(os.path.join(ROOT, "docs", "INTERACTION.md")) > 1200
             if os.path.exists(os.path.join(ROOT, "docs", "INTERACTION.md")) else False,

@@ -1,0 +1,24 @@
+# inject_win.log @ win (rc=0)
+
+[OK] 原件必须全绿：SUMMARY 42/42 PASS
+[CAUGHT] I01 docs/frames/f_main.html -> 测试正确地变红了：[FAIL] [交付物] 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 8 个 ['f_auth.html', 'f_empty_date.html', 'f_end.html', 'f_loa
+[CAUGHT] I02 docs/frames/f_locked_visitor.html -> 测试正确地变红了：[FAIL] [交付物] 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 8 个 ['f_auth.html', 'f_empty_date.html', 'f_end.html', 'f_loa
+[CAUGHT] I03 docs/frames/f_past.html -> 测试正确地变红了：[FAIL] [交付物] 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 8 个 ['f_auth.html', 'f_empty_date.html', 'f_end.html', 'f_loa
+[CAUGHT] I04 docs/frames/f_auth.html -> 测试正确地变红了：[FAIL] [交付物] 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 8 个 ['f_empty_date.html', 'f_end.html', 'f_loading_more.html'
+[CAUGHT] I05 docs/frames/f_network_error.html -> 测试正确地变红了：[FAIL] [交付物] 每帧都是真画板而非空壳（逐个 ≥4000 字节） 低于阈值 [('f_network_error.html', 400)]
+[CAUGHT] I06 docs/coverage.csv -> 测试正确地变红了：[FAIL] [AC1] 对照表 16 行的编号/类型/状态逐行与样例表一致（不只看行数） 逐行比对不一致 [('EVT-DEMO-910', '公开活动', '已结束')]
+[CAUGHT] I07 docs/frames/f_locked_visitor.html -> 测试正确地变红了：[FAIL] [AC2] 访客帧里应锁的卡片逐个都带锁形角标（会员专享 + 闭门会，逐个点名） 应锁 4 张 ['EVT-DEMO-002', 'EVT-DEMO-004', 'EVT-DEMO-007', '
+[CAUGHT] I08 docs/frames/f_main.html -> 测试正确地变红了：[FAIL] [AC1] 5 种状态角标逐个与 CSS class 绑定正确（5 种齐全 + 无一错误组合） 要求 [('报名中', 's1'), ('即将满员', 's2'), ('已满可候补', 's3')
+[CAUGHT] I09 docs/frames/f_past.html -> 测试正确地变红了：[FAIL] [AC3] 往期卡片带「回顾图集」入口（逐张点名，不是只给第一张） 带图集入口 2 张 ｜ 状态为回顾的 3 张
+[CAUGHT] I10 docs/frames/f_empty_date.html -> 测试正确地变红了：[FAIL] [AC4] empty_date 帧存在、data-state=empty_date、文案含「这天还没有活动」、按钮为「查看其他日期」 帧 7625 字节 ｜ state=False ｜ 文案=T
+[CAUGHT] I11 docs/shots/02_locked_visitor.png -> 测试正确地变红了：[FAIL] [交付物] 7 张截图逐个点名且无多余旧图 实测 6 张 ['01_main.png', '03_auth.png', '04_past.png', '05_empty_date.png', '0
+[CAUGHT] I12 docs/shots/03_auth.png -> 测试正确地变红了：[FAIL] [交付物] 每张截图都是真图而非空壳（逐个 ≥6000 字节） 低于阈值 [('03_auth.png', 300)]
+[CAUGHT] I13 docs/INTERACTION.md -> 测试正确地变红了：[FAIL] [交付物] 交互说明 docs/INTERACTION.md 存在且列出全部交互点 字节=300
+[CAUGHT] I14 docs/frames/f_no_result.html -> 测试正确地变红了：[FAIL] [AC4] no_result 帧存在、data-state=no_result、文案含「没有符合条件的活动」、按钮为「清空筛选」 帧 7623 字节 ｜ state=True ｜ 文案=True
+[CAUGHT] I15 docs/recordings/ac2_lock_to_auth.mp4 -> 测试正确地变红了：[FAIL] [AC2] 录屏文件在包内（mp4 与 gif 逐个点名、是真文件不是空壳） mp4=0 字节 ftyp=False ｜ gif=1159708 字节 GIF8=True ｜ 步骤记录 step 
+[CAUGHT] I16 docs/recordings/ac2_lock_to_auth.gif -> 测试正确地变红了：[FAIL] [AC2] 录屏文件在包内（mp4 与 gif 逐个点名、是真文件不是空壳） mp4=178997 字节 ftyp=True ｜ gif=0 字节 GIF8=False ｜ 步骤记录 step 文
+[CAUGHT] I17 docs/recordings/ac2_steps.json -> 测试正确地变红了：[FAIL] [AC2] 录屏逐步记录与流程一致（访客列表 → 锁形角标 → 真实点击 → 认证页） url f_locked_visitor.html → f_locked_visitor.html ｜ au
+[CAUGHT] I18 docs/frames/f_locked_visitor.html -> 测试正确地变红了：[FAIL] [AC2-浏览器] 真实鼠标点击前，角标中心的命中元素就是锁形角标本身（未被封面示意层盖住） elementFromPoint=(172,614) 命中 DIV.lbl ｜ 所在链接=f_auth
+[CAUGHT] I19 docs/frames/f_locked_visitor.html -> 测试正确地变红了：[FAIL] [AC2-浏览器] 真实鼠标点击前，角标中心的命中元素就是锁形角标本身（未被封面示意层盖住） elementFromPoint=(173,624) 命中 A.lock ｜ 所在链接=f_auth.
+[OK] 交付树只读校验 差异=0 []
+INJECT SUMMARY  抓到 19/19，未抓 0，失效 0

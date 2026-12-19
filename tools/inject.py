@@ -24,6 +24,15 @@ INJECTIONS = [
     ("I12", "docs/shots/03_auth.png", "", "__TRUNC__:300"),
     ("I13", "docs/INTERACTION.md", "", "__TRUNC__:300"),
     ("I14", "docs/frames/f_no_result.html", 'data-action="清空筛选"', 'data-action="确定"'),
+    # I15~I17：AC2 录屏相关的反向注入（返工 #2543 新增，证明确实是「有录屏才过」）
+    ("I15", "docs/recordings/ac2_lock_to_auth.mp4", "", "__DEL__"),
+    ("I16", "docs/recordings/ac2_lock_to_auth.gif", "", "__DEL__"),
+    ("I17", "docs/recordings/ac2_steps.json", '"url_after": "f_auth.html"', '"url_after": "f_locked_visitor.html"'),
+    # I18：把封面示意层重新盖到角标上（v1 的真实缺陷：.lbl 无 pointer-events:none）
+    ("I18", "docs/frames/f_locked_visitor.html", "font-size:11px;pointer-events:none}", "font-size:11px}"),
+    ("I19", "docs/frames/f_locked_visitor.html",
+     [('<span class="lock" data-lock="EVT-DEMO-002">', '<a class="lock" href="f_auth.html" data-lock="EVT-DEMO-002">'),
+      ('>🔒 需认证</span>', '>🔒 需认证</a>')], None),
 ]
 
 
@@ -73,6 +82,15 @@ def main():
                 raw = open(fp, "rb").read()[:n]
                 open(fp, "wb").write(raw)
                 changed = len(raw) == n
+        elif os.path.exists(fp) and isinstance(old, (list, tuple)):
+            src = open(fp, encoding="utf-8").read()
+            cur = src
+            for o, nw in old:
+                if o in cur:
+                    cur = cur.replace(o, nw, 1)
+            if cur != src:
+                open(fp, "w", encoding="utf-8", newline=chr(10)).write(cur)
+            changed = open(fp, encoding="utf-8").read() != src
         elif os.path.exists(fp):
             src = open(fp, encoding="utf-8").read()
             if old in src:

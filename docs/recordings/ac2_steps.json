@@ -1,0 +1,56 @@
+{
+ "recorded_by": "tools/record.py",
+ "engine": "playwright chromium (headless) record_video, viewport 430x900",
+ "overlay": "红圈为录制时叠加的点击位置提示（pointer-events:none，不改页面逻辑）",
+ "click": "真实鼠标坐标点击（elementFromPoint 校验命中元素是锁形角标本身）",
+ "steps": [
+  {
+   "t_s": 2.17,
+   "action": "打开活动列表（访客视角）",
+   "url": "f_locked_visitor.html",
+   "via": "docs/index.html?frame=locked_visitor"
+  },
+  {
+   "t_s": 3.97,
+   "action": "滚动到锁形角标可见处",
+   "url": "f_locked_visitor.html",
+   "locked_ids": [
+    "EVT-DEMO-002",
+    "EVT-DEMO-004",
+    "EVT-DEMO-007",
+    "EVT-DEMO-008"
+   ],
+   "cards_total": 11,
+   "cards_with_lock": 4,
+   "cards_without_lock": 7
+  },
+  {
+   "t_s": 6.05,
+   "action": "点击锁形角标（真实鼠标坐标点击）",
+   "target": "EVT-DEMO-002",
+   "hit_element": "SPAN.lock",
+   "hit_link": "f_auth.html"
+  },
+  {
+   "t_s": 7.62,
+   "action": "跳转到认证页",
+   "url": "f_auth.html",
+   "auth_marker": true,
+   "title": "活动列表原型 · auth"
+  }
+ ],
+ "url_before": "f_locked_visitor.html",
+ "url_after": "f_auth.html",
+ "auth_marker": true,
+ "files": {
+  "mp4": {
+   "path": "docs/recordings/ac2_lock_to_auth.mp4",
+   "bytes": 178997,
+   "duration_s": 9.0
+  },
+  "gif": {
+   "path": "docs/recordings/ac2_lock_to_auth.gif",
+   "bytes": 1159708
+  }
+ }
+}

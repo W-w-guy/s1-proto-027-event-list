@@ -26,9 +26,9 @@
 | I4 | 我报名的 | 点入口 | 进入「我报名的」列表（原型占位，本次未画） | `main` |
 | I5 | 上拉加载 | 滚到底 | 显示骨架屏与「加载更多中…」，加载完追加下一页（每页 10 条） | `loading_more` / `end` |
 | I6 | 下拉刷新 | 顶部下拉 | 重新拉取第一页（原型占位） | `main` |
-| I7 | 点卡片 | 点卡片本体 | 进入活动详情占位页 `f_detail.html?eid=…` | 全部列表帧 |
+| I7 | 点卡片 | 点卡片本体 | 进入活动详情占位页 `f_detail.html?eid=…`；访客视角下带锁的卡片（会员专享/闭门会）整卡链到认证页 `f_auth.html` | 全部列表帧 / `locked_visitor` |
 | I8 | 长按卡片 | 按住 600ms | 弹出「分享给同事」菜单，`body[data-share]` 记录被长按的活动编号 | 全部列表帧 |
-| I9 | 锁形角标 | 点 🔒 需认证 | 跳转认证页 `f_auth.html`（访客视角下的会员专享与闭门会） | `locked_visitor` → `auth` |
+| I9 | 锁形角标 | 点 🔒 需认证（角标是卡片链接内的 span，整卡可点，真实鼠标点得到） | 跳转认证页 `f_auth.html`（访客视角下的会员专享与闭门会） | `locked_visitor` → `auth` |
 | I10 | 往期回顾标签 | 点「往期回顾」 | 只显示已结束/回顾的活动，卡片带回顾图集入口 | `past` |
 
 ## 规则（与工单【本单范围】一致）
@@ -38,3 +38,7 @@
 - 封面高度不等：卡片封面高度取自样例表第 10 列（160~260px），双列瀑布流用 CSS `column-count:2` + `break-inside:avoid`。
 - 标题两行截断：`-webkit-line-clamp:2` + 固定高度 35px。
 - 每页 10 条；状态角标 5 种（报名中 / 即将满员 / 已满可候补 / 已结束 / 回顾），「已满可候补」显示候补人数、「报名中/即将满员」显示剩余名额。
+
+## AC2 录屏
+
+`docs/recordings/ac2_lock_to_auth.mp4`（H.264，430×900）与同名 `.gif` 为真实 Chromium 录屏，`docs/recordings/ac2_steps.json` 为逐步记录。内容：访客打开活动列表 `docs/index.html?frame=locked_visitor` → 会员专享与闭门会卡片带「🔒 需认证」角标（公开活动卡片无角标作对照）→ 真实鼠标点锁形角标 → 跳认证页 `f_auth.html`。视频里的红圈是录制时叠加的点击位置提示（`pointer-events:none`），不改页面逻辑。复现：`python tools/record.py`（需 Playwright + imageio_ffmpeg）。

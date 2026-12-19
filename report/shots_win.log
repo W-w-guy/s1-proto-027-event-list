@@ -1,0 +1,10 @@
+# shots_win.log @ win (rc=0)
+
+SHOT 01_main              91400 bytes
+SHOT 02_locked_visitor    98383 bytes
+SHOT 03_auth              13290 bytes
+SHOT 04_past              51165 bytes
+SHOT 05_empty_date        24807 bytes
+SHOT 06_no_result         25208 bytes
+SHOT 07_network_error     24526 bytes
+SHOTS 7/7

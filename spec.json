@@ -22,9 +22,14 @@
    "prefixes": [
     "[PASS] [AC2] 访客帧里应锁的卡片",
     "[PASS] [AC2] 访客帧里不该锁的卡片",
-    "[PASS] [AC2-浏览器] 点锁形角标"
+    "[PASS] [AC2-浏览器] 点锁形角标",
+    "[PASS] [AC2] 录屏文件在包内",
+    "[PASS] [AC2] 录屏时长",
+    "[PASS] [AC2] 录屏逐步记录",
+    "[PASS] [AC2-浏览器] 真实鼠标点击前",
+    "[PASS] [AC2] 需锁的卡片整卡链到认证页"
    ],
-   "cmd": "cd s1-proto-027-event-list && python tools/verify.py --require-browser 2>&1 | grep \"\\[AC2\\]\""
+   "cmd": "cd s1-proto-027-event-list && python tools/verify.py --require-browser 2>&1 | grep -E \"\\[AC2\""
   },
   {
    "n": 3,
@@ -53,6 +58,7 @@
   "docs/frames/f_*.html（9 帧）",
   "docs/coverage.csv（16 场对照表）",
   "docs/INTERACTION.md",
-  "docs/shots/*.png（7 张）"
+  "docs/shots/*.png（7 张）",
+  "docs/recordings/ac2_lock_to_auth.mp4 + .gif + ac2_steps.json（AC2 录屏）"
  ]
 }

@@ -48,6 +48,7 @@ def readme(n, nm, ni):
         "## 快速开始", "", "```bash",
         "python tools/gen.py        # 生成 docs/index.html、docs/frames/f_*.html 与 docs/coverage.csv",
         "python tools/shots.py      # 7 张截图（可选，需 Playwright）",
+        "python tools/record.py     # AC2 录屏 mp4+gif（可选，需 Playwright + imageio_ffmpeg）",
         "python tools/verify.py     # %d 条断言" % n,
         "python tools/mutate.py     # %d 处口径变异，必须全部变红" % nm,
         "python tools/inject.py     # %d 处交付物注入，必须全部变红" % ni,
@@ -67,7 +68,17 @@ def readme(n, nm, ni):
         "| `no_result` | 筛选无结果空态 |",
         "| `network_error` | 网络异常（E-NET-000 + 重试） |",
         "| `loading_more` | 上拉加载更多中（骨架屏） |",
-        "| `end` | 到底提示 |", ""])
+        "| `end` | 到底提示 |", "",
+        "## AC2 录屏（`docs/recordings/`）", "",
+        "| 文件 | 说明 |",
+        "|---|---|",
+        "| `ac2_lock_to_auth.mp4` | 真实 Chromium 录屏（430×900，H.264，约 9 秒） |",
+        "| `ac2_lock_to_auth.gif` | 同一段录屏的 GIF 预览（8 fps，360 宽） |",
+        "| `ac2_steps.json` | 逐步记录：时刻 / URL / 锁形角标编号 / 点击命中元素 |", "",
+        "录屏内容：访客打开活动列表（`docs/index.html?frame=locked_visitor`）→ 会员专享与闭门会卡片"
+        "带「🔒 需认证」角标（公开活动卡片无角标形成对照）→ 真实鼠标点锁形角标 → 跳到认证页 "
+        "`f_auth.html`（带 `data-auth` 锚点）。录屏由 `tools/record.py` 生成；视频里角标上的红圈"
+        "是录制时叠加的点击位置提示（`pointer-events:none`），不改页面任何逻辑。", ""])
 
 
 def provenance(sc, hits):

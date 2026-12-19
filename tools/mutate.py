@@ -23,6 +23,11 @@ MUTATIONS = [
     ("M10", "pkg/page.py", '<span class="tag">候补 %d 人</span>', '<span class="tag">候补</span>'),
     ("M11", "pkg/page.py", 'data-state="empty_date"', 'data-stat="empty_date"'),
     ("M12", "pkg/engine.py", 'LOCKED_TYPES = ["会员专享", "闭门会"]', 'LOCKED_TYPES = []'),
+    # M13/M14/M15：AC2 返工新增的反向口径（录屏 / 真实可点）
+    ("M13", "pkg/page.py", 'color:#9ca3af;font-size:11px;pointer-events:none}',
+     'color:#9ca3af;font-size:11px}'),
+    ("M14", "pkg/page.py", '    href = E.AUTH_PAGE if locked else ("f_detail.html?eid=%s" % eid)',
+     '    href = "f_detail.html?eid=%s" % eid'),
 ]
 
 

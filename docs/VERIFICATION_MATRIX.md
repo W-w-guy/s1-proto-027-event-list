@@ -11,7 +11,7 @@
 |---|---|
 | PASS | 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 9 个 ['f_auth.html', 'f_empty_date.html', 'f_end.html', 'f_loading_more.html', 'f_locked_v |
 | PASS | 每帧都是真画板而非空壳（逐个 ≥4000 字节） 低于阈值 无 |
-| PASS | index.html 真实现 ?frame= 与画板下拉 index.html 11490 字节 ｜ location.search=True ｜ 下拉=True |
+| PASS | index.html 真实现 ?frame= 与画板下拉 index.html 11531 字节 ｜ location.search=True ｜ 下拉=True |
 
 ### [AC1]
 
@@ -41,6 +41,10 @@
 | PASS | 访客帧里不该锁的卡片逐张都没有锁形角标（反向对照，防一刀切全加锁） 不该锁 7 张 ｜ 误加锁 无 |
 | PASS | 锁形角标的跳转目标指向认证页且该页真存在 含 f_auth.html=True ｜ 认证页存在=True |
 | PASS | 会员视角（main 帧）不得出现任何锁形角标（同一条规则的另一侧） main 帧带锁角标 0 个（须 0） |
+| PASS | 需锁的卡片整卡链到认证页、无需锁的卡片链到详情页（逐卡比对 11 张 href）且无嵌套 <a> 逐卡 href 11 张 ｜ 错位 无 ｜ 嵌套 <a class="lock"> 0 个 ｜ 封面示意层 pointer-events:no |
+| PASS | 录屏文件在包内（mp4 与 gif 逐个点名、是真文件不是空壳） mp4=178997 字节 ftyp=True ｜ gif=1159708 字节 GIF8=True ｜ 步骤记录 step 文件=1413 字节 |
+| PASS | 录屏时长 ≥5 秒、GIF 帧数 ≥20、画面为 430 宽竖屏（不是一张静态图充数） mp4 时长 9.00 秒 ｜ gif 帧数 72 ｜ mp4 分辨率 430x900 |
+| PASS | 录屏逐步记录与流程一致（访客列表 → 锁形角标 → 真实点击 → 认证页） url f_locked_visitor.html → f_auth.html ｜ auth_marker=True ｜ 步骤 4 步 ｜ 点击目标 EVT-DEM |
 
 ### [AC3]
 
@@ -56,9 +60,9 @@
 
 | 状态 | 断言 |
 |---|---|
-| PASS | empty_date 帧存在、data-state=empty_date、文案含「这天还没有活动」、按钮为「查看其他日期」 帧 7589 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
-| PASS | no_result 帧存在、data-state=no_result、文案含「没有符合条件的活动」、按钮为「清空筛选」 帧 7584 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
-| PASS | network_error 帧存在、data-state=network_error、文案含「网络异常」、按钮为「重试」 帧 7616 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
+| PASS | empty_date 帧存在、data-state=empty_date、文案含「这天还没有活动」、按钮为「查看其他日期」 帧 7630 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
+| PASS | no_result 帧存在、data-state=no_result、文案含「没有符合条件的活动」、按钮为「清空筛选」 帧 7625 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
+| PASS | network_error 帧存在、data-state=network_error、文案含「网络异常」、按钮为「重试」 帧 7657 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True |
 | PASS | 3 帧两两互不相同（不能一帧充当三帧） 3 帧正文去重后 3 份（须为 3） |
 | PASS | 3 种状态帧张数恰为 3（不多不少，逐个点名在包内） 点名 ['empty_date', 'no_result', 'network_error'] |
 
@@ -68,13 +72,14 @@
 |---|---|
 | PASS | 7 张截图逐个点名且无多余旧图 实测 7 张 ['01_main.png', '02_locked_visitor.png', '03_auth.png', '04_past.png', '05_empty_date.png', '06_n |
 | PASS | 每张截图都是真图而非空壳（逐个 ≥6000 字节） 低于阈值 无 |
-| PASS | 交互说明 docs/INTERACTION.md 存在且列出全部交互点 字节=3163 |
+| PASS | 录屏脚本 tools/record.py 在包内且 ≥3000 字节（录屏可复现，不只给成品视频） tools/record.py 字节=7752 ｜ 录屏 mp4=178997 字节 gif=1159708 字节 |
+| PASS | 交互说明 docs/INTERACTION.md 存在且列出全部交互点 字节=3952 |
 
 ## 二、交付物存在性
 
 9 帧 HTML 逐帧点名 + 每帧 ≥4000 字节（防空壳）+ index.html 的 ?frame= 与下拉 + 7 张截图逐张点名且 ≥6000 字节。
 
-## 三、缺陷注入（14 处）
+## 三、缺陷注入（19 处）
 
 | 编号 | 目标文件 | 注入 |
 |---|---|---|
@@ -92,8 +97,13 @@
 | I12 | `docs/shots/03_auth.png` | 截断到 300 字节 |
 | I13 | `docs/INTERACTION.md` | 截断到 300 字节 |
 | I14 | `docs/frames/f_no_result.html` | `data-action="清空筛选"` → `data-action="确定"` |
+| I15 | `docs/recordings/ac2_lock_to_auth.mp4` | 删除文件 |
+| I16 | `docs/recordings/ac2_lock_to_auth.gif` | 删除文件 |
+| I17 | `docs/recordings/ac2_steps.json` | `"url_after": "f_auth.html"` → `"url_after": "f_locked_visitor.html"` |
+| I18 | `docs/frames/f_locked_visitor.html` | `font-size:11px;pointer-events:none}` → `font-size:11px}` |
+| I19 | `docs/frames/f_locked_visitor.html` | `<span class="lock" data-lock="EVT-DE` → `<a class="lock" href="f_auth.html" d`；`>🔒 需认证</span>` → `>🔒 需认证</a>` |
 
-## 四、口径变异（12 处）
+## 四、口径变异（14 处）
 
 变异改**口径代码**（改完先重跑 gen 让 10 帧产物跟上）；注入改**已生成的 HTML 与截图**（绝不 regen）。
 
@@ -111,6 +121,8 @@
 | M10 | `pkg/page.py` | `<span class="tag">候补 %d 人</span>` → `<span class="tag">候补</span>` |
 | M11 | `pkg/page.py` | `data-state="empty_date"` → `data-stat="empty_date"` |
 | M12 | `pkg/engine.py` | `LOCKED_TYPES = ["会员专享", "闭门会"]` → `LOCKED_TYPES = []` |
+| M13 | `pkg/page.py` | `color:#9ca3af;font-size:11px;pointer` → `color:#9ca3af;font-size:11px}` |
+| M14 | `pkg/page.py` | `    href = E.AUTH_PAGE if locked els` → `    href = "f_detail.html?eid=%s" % ` |
 
 ## 五、阈值与处置
 

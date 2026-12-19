@@ -1,0 +1,8 @@
+# record_win.log @ win (rc=0)
+
+RECORD mp4 178997 bytes 9.00s  sha256 06ad0546125ab2f1ea7cf558a064a545159992d51d7c7edd05faac438f246ba7
+RECORD gif 1159708 bytes  sha256 be25b73e58b3b7e6bb4901fe103cb00fa7546d7af662843f59c244f91b23547e
+  STEP {"t_s": 2.17, "action": "打开活动列表（访客视角）", "url": "f_locked_visitor.html", "via": "docs/index.html?frame=locked_visitor"}
+  STEP {"t_s": 3.97, "action": "滚动到锁形角标可见处", "url": "f_locked_visitor.html", "locked_ids": ["EVT-DEMO-002", "EVT-DEMO-004", "EVT-DEMO-007", "EVT-DEMO-008"], "cards_total": 11, "cards_with_lock": 4, "cards_without_lock": 7}
+  STEP {"t_s": 6.05, "action": "点击锁形角标（真实鼠标坐标点击）", "target": "EVT-DEMO-002", "hit_element": "SPAN.lock", "hit_link": "f_auth.html"}
+  STEP {"t_s": 7.62, "action": "跳转到认证页", "url": "f_auth.html", "auth_marker": true, "title": "活动列表原型 · auth"}
