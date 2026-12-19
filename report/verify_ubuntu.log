@@ -1,9 +1,10 @@
+# verify @ ubuntu
 ------------------------------------------------------------------------------
 【交付可打性】9 帧独立 HTML 是否在包内、?frame= 与下拉是否真能跳
 ------------------------------------------------------------------------------
 [PASS] [交付物] 9 帧独立 HTML 全部在包内（逐帧点名，集合相等） 实测 9 个 ['f_auth.html', 'f_empty_date.html', 'f_end.html', 'f_loading_more.html', 'f_locked_visitor.html', 'f_main.html', 'f_network_error.html', 'f_no_result.html', 'f_past.html']
 [PASS] [交付物] 每帧都是真画板而非空壳（逐个 ≥4000 字节） 低于阈值 无
-[PASS] [交付物] index.html 真实现 ?frame= 与画板下拉 index.html 11490 字节 ｜ location.search=True ｜ 下拉=True
+[PASS] [交付物] index.html 真实现 ?frame= 与画板下拉 index.html 11531 字节 ｜ location.search=True ｜ 下拉=True
 
 ------------------------------------------------------------------------------
 【AC1】16 场活动覆盖 5 种类型与 5 种状态角标，并附对照表
@@ -31,7 +32,12 @@
 [PASS] [AC2] 访客帧里不该锁的卡片逐张都没有锁形角标（反向对照，防一刀切全加锁） 不该锁 7 张 ｜ 误加锁 无
 [PASS] [AC2] 锁形角标的跳转目标指向认证页且该页真存在 含 f_auth.html=True ｜ 认证页存在=True
 [PASS] [AC2] 会员视角（main 帧）不得出现任何锁形角标（同一条规则的另一侧） main 帧带锁角标 0 个（须 0）
-[SKIP] [AC2-浏览器] 点锁形角标真跳认证页 本机无 playwright/chromium，改由结构断言复核
+[PASS] [AC2-浏览器] 点锁形角标后 URL 真变成认证页，且认证页有 data-auth 锚点 点击前 f_locked_visitor.html → 点击后 f_auth.html ｜ 认证页锚点=True（锁角标 4 个）
+[PASS] [AC2-浏览器] 真实鼠标点击前，角标中心的命中元素就是锁形角标本身（未被封面示意层盖住） elementFromPoint=(173,614) 命中 SPAN.lock ｜ 所在链接=f_auth.html
+[PASS] [AC2] 需锁的卡片整卡链到认证页、无需锁的卡片链到详情页（逐卡比对 11 张 href）且无嵌套 <a> 逐卡 href 11 张 ｜ 错位 无 ｜ 嵌套 <a class="lock"> 0 个 ｜ 封面示意层 pointer-events:none=True
+[PASS] [AC2] 录屏文件在包内（mp4 与 gif 逐个点名、是真文件不是空壳） mp4=178997 字节 ftyp=True ｜ gif=1159708 字节 GIF8=True ｜ 步骤记录 step 文件=1413 字节
+[PASS] [AC2] 录屏时长 ≥5 秒、GIF 帧数 ≥20、画面为 430 宽竖屏（不是一张静态图充数） mp4 时长 9.00 秒 ｜ gif 帧数 72 ｜ mp4 分辨率 430x900
+[PASS] [AC2] 录屏逐步记录与流程一致（访客列表 → 锁形角标 → 真实点击 → 认证页） url f_locked_visitor.html → f_auth.html ｜ auth_marker=True ｜ 步骤 4 步 ｜ 点击目标 EVT-DEMO-002 命中 SPAN.lock（链到 f_auth.html）｜ 锁角标 ['EVT-DEMO-002', 'EVT-DEMO-004', 'EVT-DEMO-007', 'EVT-DEMO-008'] ｜ 无锁卡片 7 张
 
 ------------------------------------------------------------------------------
 【AC3】已结束活动只出现在「往期回顾」标签页
@@ -45,9 +51,9 @@
 ------------------------------------------------------------------------------
 【AC4】所选日期无活动、筛选无结果、网络异常 3 种状态各有一帧画板
 ------------------------------------------------------------------------------
-[PASS] [AC4] empty_date 帧存在、data-state=empty_date、文案含「这天还没有活动」、按钮为「查看其他日期」 帧 7589 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
-[PASS] [AC4] no_result 帧存在、data-state=no_result、文案含「没有符合条件的活动」、按钮为「清空筛选」 帧 7584 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
-[PASS] [AC4] network_error 帧存在、data-state=network_error、文案含「网络异常」、按钮为「重试」 帧 7616 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
+[PASS] [AC4] empty_date 帧存在、data-state=empty_date、文案含「这天还没有活动」、按钮为「查看其他日期」 帧 7630 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
+[PASS] [AC4] no_result 帧存在、data-state=no_result、文案含「没有符合条件的活动」、按钮为「清空筛选」 帧 7625 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
+[PASS] [AC4] network_error 帧存在、data-state=network_error、文案含「网络异常」、按钮为「重试」 帧 7657 字节 ｜ state=True ｜ 文案=True ｜ 按钮=True
 [PASS] [AC4] 3 帧两两互不相同（不能一帧充当三帧） 3 帧正文去重后 3 份（须为 3）
 [PASS] [AC4] 3 种状态帧张数恰为 3（不多不少，逐个点名在包内） 点名 ['empty_date', 'no_result', 'network_error']
 
@@ -56,6 +62,13 @@
 ------------------------------------------------------------------------------
 [PASS] [交付物] 7 张截图逐个点名且无多余旧图 实测 7 张 ['01_main.png', '02_locked_visitor.png', '03_auth.png', '04_past.png', '05_empty_date.png', '06_no_result.png', '07_network_error.png']
 [PASS] [交付物] 每张截图都是真图而非空壳（逐个 ≥6000 字节） 低于阈值 无
-[PASS] [交付物] 交互说明 docs/INTERACTION.md 存在且列出全部交互点 字节=3163
+[PASS] [交付物] 录屏脚本 tools/record.py 在包内且 ≥3000 字节（录屏可复现，不只给成品视频） tools/record.py 字节=7752 ｜ 录屏 mp4=178997 字节 gif=1159708 字节
+[PASS] [交付物] 交互说明 docs/INTERACTION.md 存在且列出全部交互点 字节=3952
 
-SUMMARY 35/35 PASS  |  SKIP 1（未真跑，不计入通过）
+SUMMARY 42/42 PASS
+rc=0
+
+# pytest @ ubuntu
+.........................                                                [100%]
+25 passed in 0.26s
+rc=0
