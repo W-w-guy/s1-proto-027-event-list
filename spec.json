@@ -60,5 +60,11 @@
   "docs/INTERACTION.md",
   "docs/shots/*.png（7 张）",
   "docs/recordings/ac2_lock_to_auth.mp4 + .gif + ac2_steps.json（AC2 录屏）"
+ ],
+ "sums_skip_prefix": [
+  "docs/shots/",
+  "docs/_frames/",
+  "report/",
+  "docs/recordings/"
  ]
 }
